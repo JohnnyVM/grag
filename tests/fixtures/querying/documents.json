@@ -1,0 +1,23 @@
+[
+  {
+    "id": "python-doc",
+    "name": "python.md",
+    "source": "fixtures/python.md",
+    "category": "programming",
+    "text": "Python is a programming language used for readable automation scripts and application code."
+  },
+  {
+    "id": "sourdough-doc",
+    "name": "sourdough.md",
+    "source": "fixtures/sourdough.md",
+    "category": "cooking",
+    "text": "Sourdough bread uses a fermented starter, flour, water, and salt to create a tangy loaf."
+  },
+  {
+    "id": "mars-doc",
+    "name": "mars.md",
+    "source": "fixtures/mars.md",
+    "category": "astronomy",
+    "text": "Mars is the red planet with dust storms, polar ice caps, and robotic rover exploration."
+  }
+]

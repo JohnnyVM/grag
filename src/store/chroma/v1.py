@@ -14,7 +14,7 @@ except ImportError:  # pragma: no cover - exercised when dependency is missing
 
 from src.document.v1 import Document
 from src.embedding import Embedding
-from src.store import Engine, Store
+from src.store import Engine, Store, StoredDocumentMatch
 
 
 class ChromaEmbeddingFunction(EmbeddingFunction[str]):
@@ -64,6 +64,40 @@ class ChromaStore(Store):
             return
         self.collection.delete(ids=ids)
 
+    def search(
+        self,
+        query: str,
+        top_k: int = 5,
+        filters: dict[str, Any] | None = None,
+    ) -> list[StoredDocumentMatch]:
+        if top_k < 1:
+            return []
+
+        result = self.collection.query(
+            query_texts=[query],
+            n_results=top_k,
+            where=filters,
+            include=["documents", "metadatas", "distances"],
+        )
+        ids = result.get("ids", [[]])[0]
+        documents = result.get("documents", [[]])[0]
+        metadatas = result.get("metadatas", [[]])[0]
+        distances = result.get("distances", [[]])[0]
+
+        matches: list[StoredDocumentMatch] = []
+        for rank, id_ in enumerate(ids, start=1):
+            distance = distances[rank - 1] if rank - 1 < len(distances) else None
+            matches.append(
+                StoredDocumentMatch(
+                    id=id_,
+                    text=documents[rank - 1] if rank - 1 < len(documents) else "",
+                    metadata=metadatas[rank - 1] if rank - 1 < len(metadatas) else {},
+                    rank=rank,
+                    distance=float(distance) if distance is not None else None,
+                )
+            )
+        return matches
+
 
 class ChromaEngine(Engine):
     def __init__(self, embedding: Embedding, path: str = ".chroma"):
@@ -99,13 +133,16 @@ def _document_text(document: Document) -> str:
     return "\n".join(document.text)
 
 
-def _document_metadata(document: Document) -> dict[str, str]:
-    return {
+def _document_metadata(document: Document) -> dict[str, Any]:
+    metadata = {
         "name": document.name,
         "sha256": document.sha256,
         "source": document.source,
         "mimetype": str(document.mimetype),
     }
+    if hasattr(document, "category"):
+        metadata["category"] = document.category
+    return metadata
 
 
 def _documents_to_payload(documents: list[Document]) -> dict[str, list[Any]]:

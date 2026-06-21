@@ -1,0 +1,17 @@
+[
+  {
+    "query": "Which document talks about Python code?",
+    "reference_context_ids": ["python-doc"],
+    "reference_category": "programming"
+  },
+  {
+    "query": "How is sourdough bread made?",
+    "reference_context_ids": ["sourdough-doc"],
+    "reference_category": "cooking"
+  },
+  {
+    "query": "What planet has rovers and dust storms?",
+    "reference_context_ids": ["mars-doc"],
+    "reference_category": "astronomy"
+  }
+]
