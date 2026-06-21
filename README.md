@@ -21,6 +21,16 @@ src/
       v3.py - Implementation
     adapter_2.py - Implementation
 
+Current packages:
+
+src/
+  chunker/ - Chunking interfaces and naive implementation
+  document/ - Document container
+  embedding/ - Embedding interfaces and naive fastembed adapter
+  querying/ - Querying interfaces and naive retriever
+  reader/ - Source readers
+  store/ - Store interfaces and Chroma adapter
+
 # Key decisions
 
 - Avoid LlamaIndex, too much magic and no fine control over the process
@@ -57,6 +67,38 @@ Routers: A router determines which retriever will be used to retrieve relevant c
 Node Postprocessors: A node postprocessor takes in a set of retrieved nodes and applies transformations, filtering, or re-ranking logic to them.
 
 Response Synthesizers: A response synthesizer generates a response from an LLM, using a user query and a given set of retrieved text chunks.
+
+## Querying baseline
+
+The first querying implementation is intentionally naive and LLM-free. It exists as a baseline for future retrieval iterations.
+
+- `src.querying.QueryRequest` stores the query text, `top_k`, and optional metadata filters.
+- `src.querying.RetrievedNode` is the normalized retrieved context shape: id, text, metadata, rank, and distance.
+- `src.querying.QueryResult` returns the original query and retrieved nodes.
+- `src.querying.Retriever` is the main querying port.
+- `src.querying.NodePostprocessor` is a future hook for filtering, transformation, or re-ranking.
+- `src.querying.Router` is a future hook for selecting one or more retrievers.
+- `src.querying.naive.NaiveRetriever` calls `Store.search(...)` and maps store results into `RetrievedNode` objects.
+
+The baseline retrieves stored document records. If chunk-level retrieval is required, the indexing stage should store chunk-sized `Document` objects before querying.
+
+## Tests
+
+The querying baseline has three test classes:
+
+- Normal tests use local fixture data from `tests/fixtures/querying` and deterministic embeddings.
+- Real tests use live external sources and are skipped unless `REAL_TESTS=1` is set.
+- Evaluation tests use RAGAS retrieval-only metrics and local statistics to compare implementations over the same fixture data.
+
+Evaluation is focused on retrieval accuracy and metadata accuracy. It does not evaluate generated answers and does not use an LLM.
+
+Useful commands:
+
+```bash
+pytest
+pytest -m evaluation -s
+REAL_TESTS=1 pytest
+```
 
 # Reference
 
