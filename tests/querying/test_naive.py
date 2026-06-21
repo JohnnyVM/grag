@@ -90,7 +90,11 @@ def test_naive_retriever_passes_metadata_filters_to_store(tmp_path: Path) -> Non
         )
     )
 
-    assert [node.metadata["sha256"] for node in result.nodes] == ["mars-doc"]
+    assert {node.metadata["sha256"] for node in result.nodes} == {
+        "mars-doc",
+        "jupiter-doc",
+    }
+    assert {node.metadata["category"] for node in result.nodes} == {"astronomy"}
 
 
 def test_naive_retriever_runs_postprocessors(tmp_path: Path) -> None:
@@ -99,6 +103,10 @@ def test_naive_retriever_runs_postprocessors(tmp_path: Path) -> None:
         postprocessors=[CategoryPostprocessor("cooking")],
     )
 
-    result = retriever.retrieve(QueryRequest("Which document talks about Python code?", top_k=3))
+    result = retriever.retrieve(QueryRequest("Which document talks about Python code?", top_k=10))
 
-    assert [node.metadata["sha256"] for node in result.nodes] == ["sourdough-doc"]
+    assert {node.metadata["sha256"] for node in result.nodes} == {
+        "sourdough-doc",
+        "kimchi-doc",
+    }
+    assert {node.metadata["category"] for node in result.nodes} == {"cooking"}

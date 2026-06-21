@@ -7,6 +7,20 @@
     "text": "Python is a programming language used for readable automation scripts and application code."
   },
   {
+    "id": "javascript-doc",
+    "name": "javascript.md",
+    "source": "fixtures/javascript.md",
+    "category": "programming",
+    "text": "JavaScript powers browser interfaces, interactive web applications, and event-driven front end code."
+  },
+  {
+    "id": "database-doc",
+    "name": "database.md",
+    "source": "fixtures/database.md",
+    "category": "programming",
+    "text": "SQL databases use tables, indexes, joins, and transactions to store application records reliably."
+  },
+  {
     "id": "sourdough-doc",
     "name": "sourdough.md",
     "source": "fixtures/sourdough.md",
@@ -14,10 +28,45 @@
     "text": "Sourdough bread uses a fermented starter, flour, water, and salt to create a tangy loaf."
   },
   {
+    "id": "kimchi-doc",
+    "name": "kimchi.md",
+    "source": "fixtures/kimchi.md",
+    "category": "cooking",
+    "text": "Kimchi fermentation preserves cabbage with chili, garlic, salt, and active probiotic cultures."
+  },
+  {
     "id": "mars-doc",
     "name": "mars.md",
     "source": "fixtures/mars.md",
     "category": "astronomy",
     "text": "Mars is the red planet with dust storms, polar ice caps, and robotic rover exploration."
+  },
+  {
+    "id": "jupiter-doc",
+    "name": "jupiter.md",
+    "source": "fixtures/jupiter.md",
+    "category": "astronomy",
+    "text": "Jupiter is a gas giant with many moons, a strong magnetic field, and the Great Red Spot."
+  },
+  {
+    "id": "solar-doc",
+    "name": "solar.md",
+    "source": "fixtures/solar.md",
+    "category": "energy",
+    "text": "Solar panels convert sunlight into electricity through photovoltaic cells mounted on roofs or arrays."
+  },
+  {
+    "id": "wind-doc",
+    "name": "wind.md",
+    "source": "fixtures/wind.md",
+    "category": "energy",
+    "text": "Wind turbines generate renewable electricity from moving air using blades, towers, and generators."
+  },
+  {
+    "id": "tomato-doc",
+    "name": "tomatoes.md",
+    "source": "fixtures/tomatoes.md",
+    "category": "gardening",
+    "text": "Tomato plants grow best with compost-rich soil, steady watering, full sun, and careful pruning."
   }
 ]

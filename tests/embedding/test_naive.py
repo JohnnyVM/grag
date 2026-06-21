@@ -32,3 +32,13 @@ def test_naive_embedding_embeds_small_text(monkeypatch):
 
     assert vectors == [[10.0, 1.0, 2.0]]
     assert query_vector == [8.0, 1.0, 2.0]
+
+
+def test_naive_embedding_returns_one_vector_per_document(monkeypatch):
+    monkeypatch.setattr(naive_module, "TextEmbedding", FakeTextEmbedding)
+
+    embedding = NaiveEmbedding(NaiveChunker(chunk_size=5))
+
+    vectors = embedding.embed_documents(["abcdefghij", ""])
+
+    assert vectors == [[5.0, 1.0, 2.0], [0.0, 1.0, 2.0]]

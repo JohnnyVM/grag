@@ -29,16 +29,24 @@ class NaiveEmbedding(Embedding):
         return [list(map(float, vector.tolist())) for vector in self.model.embed(texts)]
 
     def embed_documents(self, texts: List[str]) -> List[List[float]]:
-        """Embed documents by chunking them first, then embedding each chunk."""
-        all_embeddings = []
+        """Embed each document into one vector after chunking its text."""
+        embeddings: List[List[float]] = []
 
         for text in texts:
             flattened_chunks = self._flatten_chunks(text)
             if not flattened_chunks:
-                continue
-            all_embeddings.extend(self._embed_texts(flattened_chunks))
+                flattened_chunks = [text]
+            chunk_embeddings = self._embed_texts(flattened_chunks)
+            dimensions = len(chunk_embeddings[0])
+            embeddings.append(
+                [
+                    sum(vector[index] for vector in chunk_embeddings)
+                    / len(chunk_embeddings)
+                    for index in range(dimensions)
+                ]
+            )
 
-        return all_embeddings
+        return embeddings
 
     def embed_query(self, query: str) -> List[float]:
         """Embed a query by chunking it and returning the first chunk's embedding."""

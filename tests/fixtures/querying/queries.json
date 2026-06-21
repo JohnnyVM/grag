@@ -2,16 +2,76 @@
   {
     "query": "Which document talks about Python code?",
     "reference_context_ids": ["python-doc"],
-    "reference_category": "programming"
+    "reference_category": "programming",
+    "expected_result_count": 3
+  },
+  {
+    "query": "Which browser document explains JavaScript interfaces?",
+    "reference_context_ids": ["javascript-doc"],
+    "reference_category": "programming",
+    "expected_result_count": 3
+  },
+  {
+    "query": "Where are SQL indexes and database transactions described?",
+    "reference_context_ids": ["database-doc"],
+    "reference_category": "programming",
+    "expected_result_count": 3
   },
   {
     "query": "How is sourdough bread made?",
     "reference_context_ids": ["sourdough-doc"],
-    "reference_category": "cooking"
+    "reference_category": "cooking",
+    "expected_result_count": 3
   },
   {
-    "query": "What planet has rovers and dust storms?",
+    "query": "Which kimchi fermentation note mentions cabbage?",
+    "reference_context_ids": ["kimchi-doc"],
+    "reference_category": "cooking",
+    "expected_result_count": 3
+  },
+  {
+    "query": "What Mars document has rovers and dust storms?",
     "reference_context_ids": ["mars-doc"],
-    "reference_category": "astronomy"
+    "reference_category": "astronomy",
+    "expected_result_count": 3
+  },
+  {
+    "query": "Which gas giant has the Great Red Spot and moons?",
+    "reference_context_ids": ["jupiter-doc"],
+    "reference_category": "astronomy",
+    "expected_result_count": 3
+  },
+  {
+    "query": "Which renewable energy documents cover solar and wind electricity?",
+    "reference_context_ids": ["solar-doc", "wind-doc"],
+    "reference_category": "energy",
+    "top_k": 4,
+    "expected_result_count": 4
+  },
+  {
+    "query": "Which cooking document discusses sourdough?",
+    "reference_context_ids": ["sourdough-doc"],
+    "reference_category": "cooking",
+    "expected_result_count": 2,
+    "filters": {
+      "category": "cooking"
+    }
+  },
+  {
+    "query": "Which programming references mention Python and SQL?",
+    "reference_context_ids": ["python-doc", "database-doc"],
+    "reference_category": "programming",
+    "top_k": 3,
+    "expected_result_count": 3,
+    "filters": {
+      "category": "programming"
+    }
+  },
+  {
+    "query": "Which tomato gardening guide mentions compost and pruning?",
+    "reference_context_ids": ["tomato-doc"],
+    "reference_category": "gardening",
+    "top_k": 2,
+    "expected_result_count": 2
   }
 ]

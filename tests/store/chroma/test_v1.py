@@ -57,3 +57,22 @@ def test_chroma_store_methods_with_naive_embedding(monkeypatch, tmp_path):
 
     remaining = store.collection.get()
     assert remaining["documents"] == ["# Other second body"]
+
+
+def test_chroma_store_accepts_multi_chunk_document(monkeypatch, tmp_path):
+    text_embedding = Mock()
+    text_embedding.embed.side_effect = _embed
+    monkeypatch.setattr(naive_module, "TextEmbedding", Mock(return_value=text_embedding))
+
+    embedding = NaiveEmbedding(NaiveChunker(chunk_size=5))
+    engine = ChromaEngine(embedding=embedding, path=str(tmp_path / "chroma"))
+    store = engine.create("multi-chunk-documents")
+
+    document = Document().from_markdown("abcdefghij", "doc.md")
+    document.source = "source-1"
+    document.sha256 = "source-1"
+
+    store.add([document])
+
+    result = store.collection.get()
+    assert result["documents"] == ["abcdefghij"]

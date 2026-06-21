@@ -18,16 +18,26 @@ from src.store import Engine, Store, StoredDocumentMatch
 
 
 class ChromaEmbeddingFunction(EmbeddingFunction[str]):
-    def __init__(self, embedding: Embedding):
+    def __init__(self, embedding: Embedding | None):
         self.embedding = embedding
 
-    def name(self) -> str:
-        return self.embedding.__class__.__name__
+    @staticmethod
+    def name() -> str:
+        return "ChromaEmbeddingFunction"
+
+    @staticmethod
+    def build_from_config(config: dict[str, Any]) -> "ChromaEmbeddingFunction":
+        return ChromaEmbeddingFunction(None)
 
     def get_config(self) -> dict[str, str]:
-        return {"embedding_class": self.embedding.__class__.__name__}
+        embedding_class = (
+            self.embedding.__class__.__name__ if self.embedding is not None else "unbound"
+        )
+        return {"embedding_class": embedding_class}
 
     def __call__(self, input: list[str]) -> list[list[float]]:
+        if self.embedding is None:
+            raise ValueError("ChromaEmbeddingFunction requires a live embedding instance.")
         vectors = self.embedding.embed_documents(input)
         if len(vectors) != len(input):
             raise ValueError(
