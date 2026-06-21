@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from hashlib import sha256
+from mimetypes import MimeTypes
 from pathlib import Path
 
 from pypdf import PdfReader
@@ -21,7 +22,8 @@ class PDF(Reader):
         document = Document()
         document.name = self.file.name
         document.sha256 = sha256(raw_bytes).hexdigest()
-        document.metadata = {"markdown": markdown, **self.extra_metadata}
+        document.mimetype = MimeTypes().guess_type(str(self.file))[0]
+        document.source = str(self.file)
         document.node = []
         return document
 

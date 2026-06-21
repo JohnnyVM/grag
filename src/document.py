@@ -1,3 +1,4 @@
+from mimetypes import MimeTypes
 from uuid import UUID
 
 class Node:
@@ -8,6 +9,6 @@ class Node:
 class Document:
     name: str
     sha256: str
-    metadata: dict
+    source: str
     node: list[Node]
-
+    mimetype: MimeTypes

@@ -47,7 +47,6 @@ def test_pdf_reader_loads_document_and_metadata(tmp_path: Path) -> None:
     document = PDF(pdf_path, metadata={"source": "test"}).load_data()
 
     assert document.name == "sample.pdf"
+    assert document.source == str(pdf_path)
     assert document.sha256
-    assert document.metadata["source"] == "test"
-    assert "Hello PDF reader" in document.metadata["markdown"]
     assert document.node == []
