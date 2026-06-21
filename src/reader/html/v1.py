@@ -3,12 +3,13 @@ from __future__ import annotations
 from hashlib import sha256
 from pathlib import Path
 import re
+from io import StringIO
 
-from src.document import Document
+from src.document.v1 import Document
 from src.reader import Reader
 
 from src.reader.html import _helpers as html_helpers
-from src.reader.html.url.github.v1 import HTML as GitHubHTML
+from src.reader.github.v1 import Github
 
 
 class HTML(Reader):
@@ -17,18 +18,14 @@ class HTML(Reader):
         self.source = str(file)
         self.extra_metadata = metadata or {}
 
-    def load_data(self) -> Document:
+    def load_data(self) -> StringIO:
+        # Use specific readers for certain pages
         if re.search(r"github\.com", self.source):
-            return GitHubHTML(self.source, self.extra_metadata).load_data()
+            return Github(self.source, self.extra_metadata).load_data()
 
-        raw_bytes, _markdown = self._load_markdown_source()
-        document = Document()
-        document.name = html_helpers.source_name(self.source)
-        document.sha256 = sha256(raw_bytes).hexdigest()
-        document.mimetype = "text/markdown"
-        document.source = self.source
-        document.node = []
-        return document
+        raw_bytes, markdown = self._load_markdown_source()
+        # Create StringIO from the markdown content
+        return StringIO(markdown)
 
     def _load_markdown_source(self) -> tuple[bytes, str]:
         if html_helpers.is_url(self.source):

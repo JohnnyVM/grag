@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from io import StringIO
 
 from src.reader.pdf.v1 import PDF
 
@@ -44,9 +45,11 @@ def test_pdf_reader_loads_document_and_metadata(tmp_path: Path) -> None:
     pdf_path = tmp_path / "sample.pdf"
     pdf_path.write_bytes(_build_simple_pdf("Hello PDF reader"))
 
-    document = PDF(pdf_path, metadata={"source": "test"}).load_data()
-
-    assert document.name == "sample.pdf"
-    assert document.source == str(pdf_path)
-    assert document.sha256
-    assert document.node == []
+    string_io = PDF(pdf_path, metadata={"source": "test"}).load_data()
+    
+    # Verify it's a StringIO object
+    assert isinstance(string_io, StringIO)
+    
+    # Read the content to verify it contains expected text
+    content = string_io.getvalue()
+    assert "Hello PDF reader" in content

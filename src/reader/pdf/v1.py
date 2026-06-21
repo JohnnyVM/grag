@@ -3,10 +3,11 @@ from __future__ import annotations
 from hashlib import sha256
 from mimetypes import MimeTypes
 from pathlib import Path
+from io import StringIO
 
 from pypdf import PdfReader
 
-from src.document import Document
+from src.document.v1 import Document
 from src.reader import Reader
 
 
@@ -15,17 +16,12 @@ class PDF(Reader):
         self.file = Path(file)
         self.extra_metadata = metadata or {}
 
-    def load_data(self) -> Document:
+    def load_data(self) -> StringIO:
         raw_bytes = self.file.read_bytes()
         markdown = self._to_markdown()
 
-        document = Document()
-        document.name = self.file.name
-        document.sha256 = sha256(raw_bytes).hexdigest()
-        document.mimetype = MimeTypes().guess_type(str(self.file))[0]
-        document.source = str(self.file)
-        document.node = []
-        return document
+        # Create StringIO from the markdown content
+        return StringIO(markdown)
 
     def _to_markdown(self) -> str:
         reader = PdfReader(str(self.file))

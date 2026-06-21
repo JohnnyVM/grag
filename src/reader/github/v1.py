@@ -3,41 +3,33 @@ from __future__ import annotations
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlparse
+from io import StringIO
 
-from src.document import Document
+from src.document.v1 import Document
 from src.reader import Reader
 
 from src.reader.html import _helpers as html_helpers
 
 
-class HTML(Reader):
+class Github(Reader):
+    """Specific class for stract"""
+
     def __init__(self, file: str | Path, metadata: dict | None = None) -> None:
         self.file = Path(file)
         self.source = str(file)
         self.extra_metadata = metadata or {}
 
-    def load_data(self) -> Document:
+    def load_data(self) -> StringIO:
         owner_repo = self._owner_repo()
         if owner_repo:
             markdown = self._load_readme_markdown(*owner_repo)
             if markdown is not None:
-                raw_bytes = markdown.encode("utf-8")
-                document = Document()
-                document.name = "README.md"
-                document.sha256 = sha256(raw_bytes).hexdigest()
-                document.mimetype = "text/markdown"
-                document.source = self.source
-                document.node = []
-                return document
+                # Create StringIO from the markdown content
+                return StringIO(markdown)
 
-        raw_bytes, _markdown = self._load_fallback_html()
-        document = Document()
-        document.name = html_helpers.source_name(self.source)
-        document.sha256 = sha256(raw_bytes).hexdigest()
-        document.mimetype = "text/markdown"
-        document.source = self.source
-        document.node = []
-        return document
+        raw_bytes, markdown = self._load_fallback_html()
+        # Create StringIO from the markdown content
+        return StringIO(markdown)
 
     def _owner_repo(self) -> tuple[str, str] | None:
         parsed = urlparse(self.source)
@@ -51,7 +43,9 @@ class HTML(Reader):
         return parts[0], parts[1]
 
     def _load_readme_markdown(self, owner: str, repo: str) -> str | None:
-        repo_info = html_helpers.fetch_json(f"https://api.github.com/repos/{owner}/{repo}")
+        repo_info = html_helpers.fetch_json(
+            f"https://api.github.com/repos/{owner}/{repo}"
+        )
         branches = [repo_info.get("default_branch") or "main", "master"]
         candidates = ["README.md", "README.MD", "readme.md", "README"]
 

@@ -16,7 +16,7 @@ This can be solved in multiple ways, depending of the cost and situation, a firs
 
 1. Transform the input in markdown
 2. Transform the markdown into Document (internal format)
-3. Chunk the text 
+3. Chunk the text and embed
 
 ## Misc 
 - Additionally in some cases store the raw data for future analysis, this is implemented in src/store module

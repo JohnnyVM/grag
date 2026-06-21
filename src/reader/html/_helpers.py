@@ -71,7 +71,17 @@ class _MarkdownHTMLParser(HTMLParser):
         if self._skip_depth:
             return
 
-        if tag in {"p", "div", "section", "article", "header", "footer", "main", "nav", "aside"}:
+        if tag in {
+            "p",
+            "div",
+            "section",
+            "article",
+            "header",
+            "footer",
+            "main",
+            "nav",
+            "aside",
+        }:
             self._parts.append("\n\n")
         elif tag == "br":
             self._parts.append("\n")
@@ -107,7 +117,19 @@ class _MarkdownHTMLParser(HTMLParser):
         if self._skip_depth:
             return
 
-        if tag in {"p", "div", "section", "article", "header", "footer", "main", "nav", "aside", "li", "blockquote"}:
+        if tag in {
+            "p",
+            "div",
+            "section",
+            "article",
+            "header",
+            "footer",
+            "main",
+            "nav",
+            "aside",
+            "li",
+            "blockquote",
+        }:
             self._parts.append("\n\n")
         elif tag in {"strong", "b"}:
             self._parts.append("**")
